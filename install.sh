@@ -335,15 +335,15 @@ install_debian() {
   fi
 
   if ! has_atuin_setup; then
-    info "从 GitHub Releases 下载并全局安装最新 Atuin 到 /usr/local/bin/atuin"
+    info "从 GitHub Releases 下载并全局安装最新 Atuin（musl 静态版）到 /usr/local/bin/atuin"
     local machine target
     machine="$(uname -m)"
     case "$machine" in
       x86_64|amd64)
-        target="x86_64-unknown-linux-gnu"
+        target="x86_64-unknown-linux-musl"
         ;;
       aarch64|arm64)
-        target="aarch64-unknown-linux-gnu"
+        target="aarch64-unknown-linux-musl"
         ;;
       *)
         die "不支持的 CPU 架构: ${machine}（Atuin 自动下载仅支持 x86_64 / aarch64）。"
@@ -436,6 +436,7 @@ verify_tools() {
   for cmd in zsh oh-my-posh atuin carapace fzf zoxide; do
     (( $+commands[$cmd] )) || die "安装后仍未找到命令: ${cmd}，请检查 PATH 或安装日志。"
   done
+  atuin --version >/dev/null || die "atuin 无法正常运行，请检查上方错误信息。"
   has_atuin_setup || die "当前安装的 atuin 不支持 'atuin setup' 子命令（需要 v18.25.0+）。"
   find_autosuggest_plugin || die "安装后仍未找到 zsh-autosuggestions.zsh，请检查安装日志。"
   find_fsh_plugin || die "安装后仍未找到 fast-syntax-highlighting.plugin.zsh，请检查安装日志。"

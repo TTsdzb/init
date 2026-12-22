@@ -20,7 +20,7 @@
 | 平台 | Shell | Oh My Posh | Atuin | Carapace | fzf | zoxide | zsh-autosuggestions | Fast Syntax Highlighting |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | **Arch Linux** | zsh | AUR (`oh-my-posh-bin`) | `pacman` | AUR (`carapace-bin`) | `pacman` | `pacman` | `pacman` | AUR (`zsh-fast-syntax-highlighting`) |
-| **Debian** | zsh | 官方安装脚本 → `/usr/local/bin` | GitHub Releases → `/usr/local/bin/atuin` | 官方 Gemfury APT 源 (`carapace-bin`) | `apt-get` | `apt-get` | `apt-get` | `git clone` → `/usr/local/share/fast-syntax-highlighting` |
+| **Debian** | zsh | 官方安装脚本 → `/usr/local/bin` | GitHub Releases (musl) → `/usr/local/bin/atuin` | 官方 Gemfury APT 源 (`carapace-bin`) | `apt-get` | `apt-get` | `apt-get` | `git clone` → `/usr/local/share/fast-syntax-highlighting` |
 | **macOS** | zsh | Homebrew | Homebrew | Homebrew | Homebrew | Homebrew | Homebrew | Homebrew (`zsh-fast-syntax-highlighting`) |
 | **Termux** | zsh | `pkg` | `pkg` | `pkg` | `pkg` | `pkg` | `git clone` → `$PREFIX/share/zsh-autosuggestions` | `git clone` → `$PREFIX/share/fast-syntax-highlighting` |
 | **Windows** | pwsh 7 | `winget` | `winget` | `winget` | `winget` | `winget` | 内置（`PSReadLine`） | 内置（`PSReadLine`） |
